@@ -12,6 +12,11 @@ Kenia Margarita Toscano Vazquez
 Ingeniería de Sistemas – Universidad EAFIT
 
 ---
+### ANTES DE EMPEZAR
+el usuario y la contraseña para ingresar en el login es: 
+- Usuario: kenia@test.com
+- Contraseña: 12345678
+
 
 ## Problema y enfoque
 
