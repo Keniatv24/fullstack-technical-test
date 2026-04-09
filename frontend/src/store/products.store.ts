@@ -1,10 +1,5 @@
 import { create } from 'zustand';
-import {
-  createProductRequest,
-  deleteProductRequest,
-  getProductsRequest,
-  updateProductRequest,
-} from '../services/products.service';
+import { productsService } from '../services/products.service';
 import type { CreateProductPayload, Product } from '../types/product';
 
 interface ProductsState {
@@ -16,8 +11,8 @@ interface ProductsState {
   isLoading: boolean;
   error: string | null;
   fetchProducts: (page?: number, limit?: number) => Promise<void>;
-  createProduct: (payload: CreateProductPayload) => Promise<void>;
-  updateProduct: (id: string, payload: Partial<CreateProductPayload>) => Promise<void>;
+  createProduct: (data: CreateProductPayload) => Promise<void>;
+  updateProduct: (id: string, data: CreateProductPayload) => Promise<void>;
   deleteProduct: (id: string) => Promise<void>;
   clearError: () => void;
 }
@@ -25,51 +20,78 @@ interface ProductsState {
 export const useProductsStore = create<ProductsState>((set, get) => ({
   items: [],
   page: 1,
-  limit: 10,
+  limit: 6,
   total: 0,
   totalPages: 1,
   isLoading: false,
   error: null,
 
-  fetchProducts: async (page = 1, limit = 10) => {
-    try {
-      set({ isLoading: true, error: null });
+  fetchProducts: async (page = get().page, limit = get().limit) => {
+    set({ isLoading: true, error: null });
 
-      const response = await getProductsRequest(page, limit);
+    try {
+      const response = await productsService.getProducts(page, limit);
 
       set({
         items: response.data,
-        page: response.meta.page,
-        limit: response.meta.limit,
-        total: response.meta.total,
-        totalPages: response.meta.totalPages,
+        page: response.page,
+        limit: response.limit,
+        total: response.total,
+        totalPages: response.totalPages,
         isLoading: false,
       });
     } catch (error: any) {
       set({
-        error: error?.response?.data?.message || 'No se pudieron cargar los productos',
+        error: error?.response?.data?.message || 'Error al cargar productos',
         isLoading: false,
       });
     }
   },
 
-  createProduct: async (payload) => {
-    await createProductRequest(payload);
-    const { page, limit, fetchProducts } = get();
-    await fetchProducts(page, limit);
+  createProduct: async (data) => {
+    set({ isLoading: true, error: null });
+
+    try {
+      await productsService.createProduct(data);
+      set({ isLoading: false });
+    } catch (error: any) {
+      set({
+        error: error?.response?.data?.message || 'Error al crear producto',
+        isLoading: false,
+      });
+      throw error;
+    }
   },
 
-  updateProduct: async (id, payload) => {
-    await updateProductRequest(id, payload);
-    const { page, limit, fetchProducts } = get();
-    await fetchProducts(page, limit);
+  updateProduct: async (id, data) => {
+    set({ isLoading: true, error: null });
+
+    try {
+      await productsService.updateProduct(id, data);
+      set({ isLoading: false });
+    } catch (error: any) {
+      set({
+        error: error?.response?.data?.message || 'Error al actualizar producto',
+        isLoading: false,
+      });
+      throw error;
+    }
   },
 
   deleteProduct: async (id) => {
-    await deleteProductRequest(id);
-    const { page, limit, fetchProducts } = get();
-    await fetchProducts(page, limit);
+    set({ isLoading: true, error: null });
+
+    try {
+      await productsService.deleteProduct(id);
+      set({ isLoading: false });
+    } catch (error: any) {
+      set({
+        error: error?.response?.data?.message || 'Error al eliminar producto',
+        isLoading: false,
+      });
+      throw error;
+    }
   },
 
   clearError: () => set({ error: null }),
-}));
+})); 

@@ -1,36 +1,37 @@
-import api from '../lib/api';
-import type {
-  CreateProductPayload,
-  Product,
-  ProductsResponse,
-} from '../types/product';
+import { api } from '../lib/api';
+import type { CreateProductPayload, Product } from '../types/product';
 
-export const getProductsRequest = async (
-  page = 1,
-  limit = 10,
-): Promise<ProductsResponse> => {
-  const { data } = await api.get(`/products?page=${page}&limit=${limit}`);
-  return data;
-};
+interface ProductsResponse {
+  data: Product[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
 
-export const createProductRequest = async (
-  payload: CreateProductPayload,
-): Promise<Product> => {
-  const { data } = await api.post('/products', payload);
-  return data;
-};
+class ProductsService {
+  async getProducts(page = 1, limit = 6): Promise<ProductsResponse> {
+    const response = await api.get<ProductsResponse>('/products', {
+      params: { page, limit },
+    });
 
-export const updateProductRequest = async (
-  id: string,
-  payload: Partial<CreateProductPayload>,
-): Promise<Product> => {
-  const { data } = await api.patch(`/products/${id}`, payload);
-  return data;
-};
+    return response.data;
+  }
 
-export const deleteProductRequest = async (
-  id: string,
-): Promise<{ message: string }> => {
-  const { data } = await api.delete(`/products/${id}`);
-  return data;
-};
+  async createProduct(data: CreateProductPayload): Promise<Product> {
+    const response = await api.post<Product>('/products', data);
+    return response.data;
+  }
+
+  async updateProduct(id: string, data: CreateProductPayload): Promise<Product> {
+    const response = await api.patch<Product>(`/products/${id}`, data);
+    return response.data;
+  }
+
+  async deleteProduct(id: string): Promise<{ message: string }> {
+    const response = await api.delete<{ message: string }>(`/products/${id}`);
+    return response.data;
+  }
+}
+
+export const productsService = new ProductsService();

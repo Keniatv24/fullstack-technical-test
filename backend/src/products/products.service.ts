@@ -13,9 +13,9 @@ export class ProductsService {
     return this.productModel.create(createProductDto);
   }
 
-  async findAll(page = 1, limit = 10) {
+  async findAll(page = 1, limit = 6) {
     const safePage = Math.max(Number(page) || 1, 1);
-    const safeLimit = Math.min(Math.max(Number(limit) || 10, 1), 100);
+    const safeLimit = Math.min(Math.max(Number(limit) || 6, 1), 100);
     const skip = (safePage - 1) * safeLimit;
 
     const [items, total] = await Promise.all([
@@ -25,12 +25,10 @@ export class ProductsService {
 
     return {
       data: items,
-      meta: {
-        total,
-        page: safePage,
-        limit: safeLimit,
-        totalPages: Math.ceil(total / safeLimit),
-      },
+      total,
+      page: safePage,
+      limit: safeLimit,
+      totalPages: Math.ceil(total / safeLimit),
     };
   }
 
@@ -46,7 +44,7 @@ export class ProductsService {
 
   async update(id: string, updateProductDto: UpdateProductDto) {
     const product = await this.productModel.findByIdAndUpdate(id, updateProductDto, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
 

@@ -1,4 +1,4 @@
-import api from '../lib/api';
+import { api } from '../lib/api';
 import type { LoginPayload, LoginResponse, User } from '../types/auth';
 
 export const loginRequest = async (
@@ -11,4 +11,4 @@ export const loginRequest = async (
 export const getProfileRequest = async (): Promise<User> => {
   const { data } = await api.get('/auth/me');
   return data;
-};
+}; 

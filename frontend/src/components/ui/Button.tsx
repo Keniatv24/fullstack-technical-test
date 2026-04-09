@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'danger';
+  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
 }
 
 export function Button({
@@ -13,16 +13,18 @@ export function Button({
 }: ButtonProps) {
   const variants = {
     primary:
-      'bg-slate-900 text-white hover:bg-slate-800 disabled:bg-slate-300 disabled:cursor-not-allowed',
+      'border border-blue-600 bg-blue-600 text-white hover:bg-blue-700 hover:border-blue-700 disabled:cursor-not-allowed disabled:border-blue-300 disabled:bg-blue-300',
     secondary:
-      'bg-white text-slate-900 border border-slate-300 hover:bg-slate-50 disabled:opacity-60 disabled:cursor-not-allowed',
+      'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60',
     danger:
-      'bg-red-600 text-white hover:bg-red-500 disabled:bg-red-300 disabled:cursor-not-allowed',
+      'border border-red-600 bg-red-600 text-white hover:bg-red-700 hover:border-red-700 disabled:cursor-not-allowed disabled:border-red-300 disabled:bg-red-300',
+    ghost:
+      'border border-transparent bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-60',
   };
 
   return (
     <button
-      className={`inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition ${variants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition duration-200 ${variants[variant]} ${className}`}
       {...props}
     >
       {children}
