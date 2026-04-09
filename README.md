@@ -2,190 +2,209 @@
 
 Aplicación fullstack para la gestión de productos con autenticación, construida con una arquitectura moderna basada en NestJS (backend) y React + Vite (frontend).
 
-Este proyecto implementa un flujo completo de autenticación, CRUD de productos, paginación y manejo de estado, con enfoque en buenas prácticas y experiencia de usuario.
+Este proyecto implementa un flujo completo de autenticación, CRUD de productos, paginación y manejo de estado, siguiendo buenas prácticas de desarrollo y separación de responsabilidades.
 
 ---
 
-## Tecnologías utilizadas
+## Autora
 
-### Backend
-- NestJS
-- MongoDB + Mongoose
-- JWT Authentication
-- REST API
+Kenia Margarita Toscano Vazquez  
+Ingeniería de Sistemas – Universidad EAFIT
 
-### Frontend
-- React + Vite
-- TypeScript
-- Zustand (state management)
-- Axios (HTTP client)
-- Tailwind CSS
+---
+
+## Problema y enfoque
+
+El objetivo es construir una aplicación que permita gestionar productos de forma eficiente, segura y escalable.
+
+Se diseñó una solución basada en:
+
+- API REST desacoplada
+- Autenticación stateless con JWT
+- Manejo centralizado de estado en frontend
+- Paginación desde backend para eficiencia
+
+---
+
+## Tecnologías
+
+| Capa | Tecnología |
+|-----|-----------|
+| Backend | NestJS |
+| Base de datos | MongoDB + Mongoose |
+| Autenticación | JWT |
+| Frontend | React + Vite |
+| Lenguaje | TypeScript |
+| Estado | Zustand |
+| Estilos | Tailwind CSS |
+| HTTP | Axios |
 
 ---
 
 ## Funcionalidades principales
 
-- Autenticación de usuarios (login con JWT)
-- Persistencia de sesión mediante localStorage
+- Autenticación de usuarios (login)
+- Persistencia de sesión con localStorage
 - Protección de rutas
-- CRUD completo de productos:
-  - Crear
-  - Listar
-  - Editar
-  - Eliminar
-- Paginación de productos (6 por página)
-- Manejo de estados:
-  - Loading
-  - Errores
+- CRUD completo de productos
+- Paginación (6 productos por página)
+- Manejo de errores y estados de carga
 - Validación de formularios
-- Feedback visual para acciones del usuario
+- UI tipo dashboard
 
 ---
 
-## Estructura del proyecto
+## Arquitectura (visión rápida)
 
-\`\`\`
-fullstack-technical-test/
-│
-├── backend/        # API REST (NestJS)
-│   ├── src/
-│   │   ├── auth/
-│   │   ├── products/
-│   │   └── ...
-│
-├── frontend/       # Aplicación React
-│   ├── src/
-│   │   ├── features/
-│   │   │   ├── auth/
-│   │   │   └── products/
-│   │   ├── store/
-│   │   ├── services/
-│   │   └── ...
-│
-└── README.md
-\`\`\`
+El sistema sigue una arquitectura cliente-servidor:
+
+- El backend expone una API REST
+- El frontend consume la API mediante Axios
+- El estado global se maneja con Zustand
+- La autenticación se basa en tokens JWT
 
 ---
 
-## Instalación y ejecución
+## Instalación
 
-### 1. Clonar el repositorio
+### 1. Clonar repositorio
 
-\`\`\`bash
-git clone <URL_DEL_REPOSITORIO>
+```bash
+git clone https://github.com/Keniatv24/fullstack-technical-test
 cd fullstack-technical-test
-\`\`\`
+```
 
----
 
 ## Backend
+#### 2. Instalar dependencias
 
-### Configuración
-
-\`\`\`bash
+```bash
 cd backend
 npm install
-\`\`\`
+```
 
-Crear archivo \`.env\`:
+### 3. Configurar variables de entorno
 
-\`\`\`env
+Crear archivo .env:
+
+```bash
 PORT=3000
 MONGODB_URI=mongodb://localhost:27017/products-db
 JWT_SECRET=secretKey
-\`\`\`
+```
 
-### Ejecutar servidor
+### 4. Ejecutar backend
 
-\`\`\`bash
+```bash
 npm run start:dev
-\`\`\`
+```
 
-El backend correrá en:
+Disponible en:
 
-\`\`\`
+```bash
 http://localhost:3000
-\`\`\`
+```
 
----
-
-## Frontend
-
-### Configuración
-
-\`\`\`bash
+### Frontend
+## 5. Instalar dependencias
+```bash
 cd frontend
 npm install
-\`\`\`
+```
 
-### Ejecutar aplicación
-
-\`\`\`bash
+### 6. Ejecutar frontend
+```bash
 npm run dev
-\`\`\`
+```
 
-El frontend correrá en:
+Disponible en:
 
-\`\`\`
+```bash
 http://localhost:5173
-\`\`\`
+```
 
----
-
-## API Endpoints principales
-
-### Auth
-
-\`\`\`
+### Endpoints principales
+Auth
+```bash
 POST /auth/login
-GET /auth/me
-\`\`\`
+GET  /auth/me
+```
 
-### Products
-
-\`\`\`
+Products
+```bash
 GET    /products?page=1&limit=6
 POST   /products
 PATCH  /products/:id
 DELETE /products/:id
-\`\`\`
+```
 
----
+## Estructura del proyecto
 
-## Manejo de estado
+<pre>
+fullstack-technical-test/
+│
+├── backend/                         # API NestJS
+│   ├── src/
+│   │   ├── auth/                   # autenticación
+│   │   ├── products/               # módulo de productos
+│   │   │   ├── dto/               # validación de datos
+│   │   │   ├── schemas/           # esquema Mongo
+│   │   │   ├── products.controller.ts
+│   │   │   ├── products.service.ts
+│   │   │   └── products.module.ts
+│   │   └── main.ts
+│
+├── frontend/                        # React App
+│   ├── src/
+│   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   └── products/
+│   │   │       ├── pages/
+│   │   │       └── components/
+│   │   ├── store/                  # Zustand (estado global)
+│   │   ├── services/               # consumo API
+│   │   ├── lib/                    # configuración axios
+│   │   └── main.tsx
+│
+└── README.md
+</pre>
+### Manejo de estado
 
-Se utilizó Zustand para manejar el estado global:
+Se utilizó Zustand para:
 
-- Autenticación (\`auth.store.ts\`)
-- Productos (\`products.store.ts\`)
+- Autenticación (auth.store.ts)
+- Productos (products.store.ts)
 
-Esto permite:
-- Centralizar lógica de negocio
-- Reducir prop drilling
-- Mantener código más limpio y escalable
+Permite:
 
----
+- Centralizar la lógica
+- Reducir complejidad
+- Mejor escalabilidad
+- Decisiones técnicas
+- La paginación se implementa en backend para mejorar rendimiento
+- Se estandarizó la respuesta de la API para facilitar el consumo
+- JWT permite autenticación sin estado en servidor
+- Zustand reduce boilerplate frente a Redux
+- Tailwind permite desarrollo rápido y consistente
 
-## Decisiones técnicas
+### Flujo de usuario
+1. El usuario inicia sesión
+2. Se guarda el token en localStorage
+3. Se accede al dashboard
+4. Se listan productos paginados
+5. El usuario puede:
+- Crear producto
+- Editar producto
+- Eliminar producto
+- El estado se actualiza automáticamente
 
-- Se implementó paginación desde backend para optimizar rendimiento.
-- Se estandarizó la respuesta de la API para facilitar el consumo desde frontend.
-- Se utilizó JWT para autenticación stateless.
-- Zustand fue elegido por su simplicidad y bajo boilerplate frente a Redux.
-- Tailwind CSS permite desarrollo rápido y consistente de UI.
-
----
-
-## Posibles mejoras
-
-- Implementación de roles y permisos
-- Subida de imágenes para productos
+### Posibles mejoras
+- Sistema de roles (admin/user)
+- Subida de imágenes
 - Filtros y búsqueda avanzada
 - Notificaciones tipo toast
-- Tests automatizados (unit e integration)
-- Dockerización del proyecto
-
----
+- Tests automatizados
+- Dockerización
 
 ## Autor
 
